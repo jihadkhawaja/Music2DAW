@@ -1,0 +1,37 @@
+# Normalize source and configuration files to LF in the repository.
+* text=auto eol=lf
+
+# Common .NET and project files.
+*.cs text
+*.csproj text
+*.props text
+*.targets text
+*.sln text
+*.slnx text
+*.xaml text
+*.razor text
+*.json text
+*.xml text
+*.yaml text
+*.yml text
+*.md text
+*.sh text eol=lf
+
+# Files that must remain binary.
+*.dll binary
+*.exe binary
+*.pdb binary
+*.so binary
+*.dylib binary
+*.a binary
+*.apk binary
+*.ipa binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.tar binary
+*.gz binary

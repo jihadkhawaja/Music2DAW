@@ -1,0 +1,34 @@
+title: Untitled
+concept: One-sentence musical identity
+key: D minor
+tempoBpm: 120
+meter: 4/4
+ppq: 96
+lengthBars: 32
+mixTarget: Headphones and stereo speakers
+sections:
+  - name: intro
+    bars: 4
+    energy: 1
+  - name: body
+    bars: 8
+    energy: 3
+  - name: breakdown
+    bars: 4
+    energy: 1
+  - name: climax
+    bars: 8
+    energy: 5
+  - name: outro
+    bars: 8
+    energy: 2
+roles:
+  harmony: null
+  bass: null
+  lead: null
+  counterline: null
+  percussion: null
+constraints:
+  - Preserve the source FLP.
+  - Replace inherited notes and playlist content.
+  - Use only available plugin states unless a user chooses presets in FL Studio.

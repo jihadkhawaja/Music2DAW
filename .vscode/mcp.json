@@ -1,0 +1,11 @@
+{
+  "servers": {
+    "music2daw": {
+      "type": "stdio",
+      "command": "dotnet",
+      "args": [
+        "${workspaceFolder}/src/Music2Daw.Mcp/bin/Debug/net10.0/Music2Daw.Mcp.dll"
+      ]
+    }
+  }
+}

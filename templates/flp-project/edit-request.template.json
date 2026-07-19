@@ -1,0 +1,43 @@
+{
+  "tempo": 120,
+  "channels": [
+    {
+      "channelId": 0,
+      "name": "Harmony",
+      "volume": 9000,
+      "pan": 6400,
+      "mixerInsert": 1
+    }
+  ],
+  "patternNotes": [
+    {
+      "patternId": 0,
+      "channelId": 0,
+      "notes": [
+        {
+          "position": 0,
+          "length": 360,
+          "key": 62,
+          "velocity": 90
+        }
+      ]
+    }
+  ],
+  "playlist": [
+    {
+      "track": 10,
+      "type": "pattern",
+      "itemId": 0,
+      "position": 0,
+      "length": 1536
+    }
+  ],
+  "mixer": [
+    {
+      "insertId": 1,
+      "volume": 11200,
+      "pan": 0,
+      "stereoSeparation": -1200
+    }
+  ]
+}

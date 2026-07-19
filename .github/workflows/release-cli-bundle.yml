@@ -1,0 +1,75 @@
+name: Build release CLI bundle
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: music2daw-release-${{ github.event.release.tag_name }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-upload:
+    name: Build and upload Windows CLI bundle
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out release commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Test
+        run: dotnet test tests/Music2Daw.Tests/Music2Daw.Tests.csproj --configuration Release
+
+      - name: Publish self-contained CLI
+        shell: pwsh
+        run: >-
+          dotnet publish src/Music2Daw.Cli/Music2Daw.Cli.csproj
+          --configuration Release
+          --runtime win-x64
+          --self-contained true
+          --output staging/Music2DAW
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:DebugType=None
+          -p:DebugSymbols=false
+
+      - name: Add agent resources
+        shell: pwsh
+        run: |
+          New-Item staging/Music2DAW/.github -ItemType Directory -Force | Out-Null
+          Copy-Item .github/skills staging/Music2DAW/.github/skills -Recurse
+          Copy-Item .github/prompts staging/Music2DAW/.github/prompts -Recurse
+          Copy-Item docs staging/Music2DAW/docs -Recurse
+          Copy-Item templates staging/Music2DAW/templates -Recurse
+          Copy-Item setup.md, README.md, LICENSE staging/Music2DAW
+
+      - name: Create release archive
+        id: archive
+        shell: pwsh
+        run: |
+          $tag = "${{ github.event.release.tag_name }}"
+          $safeTag = $tag -replace '[^0-9A-Za-z._-]', '-'
+          $asset = "Music2DAW-$safeTag-win-x64.zip"
+          Compress-Archive -Path staging/Music2DAW/* -DestinationPath $asset
+          "asset=$asset" >> $env:GITHUB_OUTPUT
+
+      - name: Upload bundle to triggering release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release upload
+          "${{ github.event.release.tag_name }}"
+          "${{ steps.archive.outputs.asset }}"
+          --clobber
+          --repo "${{ github.repository }}"

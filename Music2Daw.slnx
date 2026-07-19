@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Monad.FLParser/Monad.FLParser.csproj" />
+    <Project Path="src/Music2Daw.Cli/Music2Daw.Cli.csproj" />
+    <Project Path="src/Music2Daw.Core/Music2Daw.Core.csproj" />
+    <Project Path="src/Music2Daw.Mcp/Music2Daw.Mcp.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Music2Daw.Tests/Music2Daw.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Music2Daw.Probe/Music2Daw.Probe.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,7 @@
+Music2DAW is licensed under the GNU General Public License, version 3 or
+(at your option) any later version (GPL-3.0-or-later).
+
+This repository includes a modified copy of Monad.FLParser, whose original
+GPL-3.0 license text is retained at src/Monad.FLParser/LICENSE.
+
+SPDX-License-Identifier: GPL-3.0-or-later
